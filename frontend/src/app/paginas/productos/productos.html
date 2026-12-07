@@ -1,0 +1,21 @@
+<div class="pagina-productos">
+  <header class="barra-superior">
+    <div>
+      <p class="marca">Gestión de productos</p>
+      <h1>Productos</h1>
+    </div>
+
+    <div class="datos-usuario">
+      <span class="nombre-usuario">{{ usuario()?.nombreCompleto }}</span>
+      <span class="rol">{{ usuario()?.rol }}</span>
+      <button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="tarjeta-bienvenida" aria-labelledby="titulo-bienvenida">
+      <h2 id="titulo-bienvenida">Bienvenido, {{ usuario()?.nombreCompleto }}</h2>
+      <p>La sesión está activa. Desde aquí podrás administrar el catálogo de productos.</p>
+    </section>
+  </main>
+</div>
