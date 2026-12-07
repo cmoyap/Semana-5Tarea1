@@ -5,7 +5,6 @@ obj/
 .idea/
 *.user
 *.suo
-*.md
 *.DotSettings.user
 node_modules/
 dist/
