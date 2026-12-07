@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Productos.Aplicacion.Dtos.Productos;
 using Productos.Aplicacion.Interfaces;
+using Productos.Dominio.Constantes;
 
 namespace Productos.Api.Controladores;
 
 [ApiController]
+[Authorize]
 [Route("api/productos")]
 public class ControladorProductos : ControllerBase
 {
@@ -33,6 +36,7 @@ public class ControladorProductos : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Administrador)]
     public async Task<ActionResult<RespuestaProducto>> Crear(
         [FromBody] SolicitudCrearProducto solicitud,
         CancellationToken cancelacion)
@@ -42,6 +46,7 @@ public class ControladorProductos : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = Roles.Administrador)]
     public async Task<ActionResult<RespuestaProducto>> Actualizar(
         int id,
         [FromBody] SolicitudActualizarProducto solicitud,
@@ -52,6 +57,7 @@ public class ControladorProductos : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = Roles.Administrador)]
     public async Task<IActionResult> Eliminar(int id, CancellationToken cancelacion)
     {
         await _servicio.EliminarAsync(id, cancelacion);

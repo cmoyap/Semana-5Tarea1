@@ -12,6 +12,8 @@ public class ContextoProductos : DbContext
 
     public DbSet<Producto> Productos => Set<Producto>();
 
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+
     protected override void OnModelCreating(ModelBuilder modelo)
     {
         modelo.ApplyConfigurationsFromAssembly(typeof(ContextoProductos).Assembly);

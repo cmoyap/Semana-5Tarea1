@@ -9,6 +9,7 @@ public static class DependencyInjection
     public static IServiceCollection AgregarAplicacion(this IServiceCollection servicios)
     {
         servicios.AddScoped<IServicioProductos, ServicioProductos>();
+        servicios.AddScoped<IServicioAutenticacion, ServicioAutenticacion>();
 
         return servicios;
     }

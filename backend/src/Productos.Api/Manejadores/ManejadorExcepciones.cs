@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Productos.Aplicacion.Excepciones;
@@ -44,6 +45,10 @@ public class ManejadorExcepciones : IExceptionHandler
     {
         return excepcion switch
         {
+            ExcepcionCredencialesInvalidas => (
+                StatusCodes.Status401Unauthorized,
+                "Credenciales inválidas",
+                excepcion.Message),
             ExcepcionNoEncontrado => (
                 StatusCodes.Status404NotFound,
                 "Recurso no encontrado",
@@ -52,6 +57,10 @@ public class ManejadorExcepciones : IExceptionHandler
                 StatusCodes.Status400BadRequest,
                 "Solicitud inválida",
                 excepcion.Message),
+            AntiforgeryValidationException => (
+                StatusCodes.Status400BadRequest,
+                "Solicitud no válida",
+                "El token CSRF es inválido o expiró."),
             _ => (
                 StatusCodes.Status500InternalServerError,
                 "Error interno",

@@ -12,7 +12,7 @@ namespace Productos.Infraestructura.Persistencia.Migraciones;
 [DbContext(typeof(ContextoProductos))]
 partial class ContextoProductosModelSnapshot : ModelSnapshot
 {
-    public override string LastMigrationId => "20261207105703_CreacionInicialProductos";
+    public override string LastMigrationId => "20261207135956_UsuariosYSesion";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -88,6 +88,63 @@ partial class ContextoProductosModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ux_productos_codigo");
 
                 b.ToTable("productos");
+            });
+
+        modelBuilder.Entity("Productos.Dominio.Entidades.Usuario", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer")
+                    .HasColumnName("id");
+
+                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+
+                b.Property<bool>("Activo")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("activo");
+
+                b.Property<string>("ContrasenaHash")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)")
+                    .HasColumnName("contrasena_hash");
+
+                b.Property<string>("NombreCompleto")
+                    .IsRequired()
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)")
+                    .HasColumnName("nombre_completo");
+
+                b.Property<string>("NombreUsuario")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
+                    .HasColumnName("nombre_usuario");
+
+                b.Property<string>("Rol")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("character varying(30)")
+                    .HasColumnName("rol");
+
+                b.Property<string>("SesionActualId")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)")
+                    .HasColumnName("sesion_actual_id");
+
+                b.Property<DateTime?>("UltimoAcceso")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("ultimo_acceso");
+
+                b.HasKey("Id");
+
+                b.HasIndex("NombreUsuario")
+                    .IsUnique()
+                    .HasDatabaseName("ux_usuarios_nombre_usuario");
+
+                b.ToTable("usuarios");
             });
 #pragma warning restore 612, 618
     }

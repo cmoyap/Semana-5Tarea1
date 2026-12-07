@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Productos.Aplicacion.Interfaces;
 using Productos.Infraestructura.Persistencia;
 using Productos.Infraestructura.Persistencia.Repositorios;
+using Productos.Infraestructura.Seguridad;
 
 namespace Productos.Infraestructura;
 
@@ -23,6 +24,8 @@ public static class DependencyInjection
 
         servicios.AddDbContext<ContextoProductos>(opciones => opciones.UseNpgsql(cadenaConexion));
         servicios.AddScoped<IRepositorioProductos, RepositorioProductos>();
+        servicios.AddScoped<IRepositorioUsuarios, RepositorioUsuarios>();
+        servicios.AddSingleton<IServicioHashContrasena, ServicioHashContrasena>();
 
         return servicios;
     }
