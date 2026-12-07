@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Productos.Aplicacion.Interfaces;
 using Productos.Infraestructura.Persistencia;
+using Productos.Infraestructura.Persistencia.Repositorios;
 
 namespace Productos.Infraestructura;
 
@@ -20,6 +22,7 @@ public static class DependencyInjection
         }
 
         servicios.AddDbContext<ContextoProductos>(opciones => opciones.UseNpgsql(cadenaConexion));
+        servicios.AddScoped<IRepositorioProductos, RepositorioProductos>();
 
         return servicios;
     }
